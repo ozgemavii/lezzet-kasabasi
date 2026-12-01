@@ -545,8 +545,11 @@ body{ background:var(--bg); }
 .lk-body .emo:not(.lk-pick){ background-color:#F4EEF5; } .lk-body .lk-hair .emo{ background:#F4EEF5 !important; }
 #obNext, #ccNext{ color:#7A4E5A !important; font-weight:900; }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>window.LK_WORLD=/[?&]dunya=1/.test(location.search);
+if(window.LK_WORLD){ document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>'); }
+else { document.documentElement.classList.add("lk-saglik"); }</script>
+<style>.lk-saglik #toCity,.lk-saglik #toEvim,.lk-saglik .tab[data-go="avatar"],.lk-saglik .tab[data-go="community"],.lk-saglik .lk-world-card{display:none!important}html:not(.lk-saglik) .lk-prof{display:none}</style>
+
 </head>
 <body>
 <main class="app" id="app" aria-live="polite"></main>
@@ -555,6 +558,7 @@ body{ background:var(--bg); }
   <button class="tab" data-go="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 11h14a7 7 0 0 1-14 0zM12 4v3M8 5v2M16 5v2"/></svg>Beslenme</button>
   <button class="tab" data-go="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18l5-6 4 3 7-9"/></svg>Gelişim</button>
   <button class="tab" data-go="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="7" r="4"/><path d="M5 22v-3a7 7 0 0 1 14 0v3"/></svg>Karakter</button>
+  <button class="tab lk-prof" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="7" r="4"/><path d="M5 22v-3a7 7 0 0 1 14 0v3"/></svg>Profil</button>
   <button class="tab" data-go="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-3 3.5-5 6-5s5 2 6 5M14 15.5c.6-.3 1.3-.5 2-.5 2.5 0 5 2 6 5"/></svg>Topluluk</button>
 </div></nav>
 <input type="file" id="cam" accept="image/*" capture="environment" class="hidden">
@@ -6165,7 +6169,7 @@ const _btH2=t3BuildTown; t3BuildTown=function(){ ensureRealHouse(); const g=_btH
   const mq=/[?&]modeltest=([a-z0-9]+)/i.exec(location.search); if(!mq) return;
   const CFGS={"1":{file:"UAL1_Standard.glb",H:1.83,clips:{idle:"Idle_Loop",walk:"Walk_Loop",jog:"Jog_Fwd_Loop",swim:"Swim_Fwd_Loop",swimIdle:"Swim_Idle_Loop",sit:"Sitting_Idle_Loop",drive:"Driving_Loop"},speeds:{walk:1.4,jog:3.2}},
     "chibi":{file:"lezzet-chibi.glb",H:1.7,clips:{idle:"Idle_Breath",walk:"Walking",jog:"Running"},freezeIdle:{clip:"Walking",t:1.0},speeds:{walk:1.1,jog:2.6},fade:0.35,outfits:{princess:{file:"lezzet-outfit-princess.glb",ad:"Prenses elbise",skin:"lezzet-chibi-ten.jpg",bfly:[0,0.712,0.188]},butterfly:{file:"lezzet-outfit-butterfly.glb",ad:"Kelebek elbise",skin:"lezzet-chibi-ten.jpg"}},hair:{file:"lezzet-hair-wavy.glb",s:0.643,t:[0,1.242,-0.071]},face:{skin:"#fcc4b8",lash:"#3b2622",eyes:[{c:[0.1371,1.3011,0.1827],w:0.1489,h:0.1163,side:1},{c:[-0.1379,1.2984,0.1706],w:0.1502,h:0.1109,side:-1}]}}};
-  CFGS.karakter={file:"lezzet-karakter.glb",H:1.12,clips:{idle:"Idle_Breath",walk:"Walking",jog:"Running"},speeds:{walk:.75,jog:1.75},fade:.3,morphBlink:"Fcl_EYE_Close",splash:"acilis.jpg"};
+  CFGS.karakter={file:"lezzet-karakter.glb",H:1.12,scale:1.25,lit:1,skirt:1,clips:{idle:"Idle_Breath",walk:"Walking",jog:"Running"},speeds:{walk:.75,jog:1.75},fade:.3,morphBlink:"Fcl_EYE_Close",splash:"acilis.jpg"};
   const CFG=CFGS[mq[1].toLowerCase()]; if(!CFG) return;
   if(CFG.splash) (function(){ const d=document.createElement("div"); d.id="lkSplash"; d.style.cssText="position:fixed;inset:0;z-index:100000;background:#9fd0f5;overflow:hidden;transition:opacity .6s";
     const im=new Image(); im.src=CFG.splash; im.alt=""; im.style.cssText="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:100%;min-height:100%;object-fit:cover;width:100%;height:100%";
@@ -6258,11 +6262,24 @@ const _btH2=t3BuildTown; t3BuildTown=function(){ ensureRealHouse(); const g=_btH
     b.onclick=()=>{ const M=T3.av&&T3.av.userData.mt; if(!M) return; const cur=M.outfit&&M.outfit.key, i=keys.indexOf(cur), nx=keys[(i+1)%keys.length]; wearOutfit(M,nx); MT.outfitKey=nx; lab(); }; }
   async function keepAwake(){ try{ if(navigator.wakeLock&&!(MT.wl&&!MT.wl.released)) MT.wl=await navigator.wakeLock.request("screen"); }catch(e){} }
   document.addEventListener("click",keepAwake,{capture:true}); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") keepAwake(); });
+  /* ışıksız (anime) malzemeleri kasabanın ışığına uyar */
+  function litify(root){ root.traverse(o=>{ if(!o.isMesh||!o.material) return; const conv=m=>{ if(!m||!m.isMeshBasicMaterial) return m;
+      const n=new THREE.MeshStandardMaterial({map:m.map,color:m.color,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest,side:m.side,depthWrite:m.depthWrite,roughness:.85,metalness:0,
+        emissive:new THREE.Color(0x4a4a4a),emissiveMap:m.map,skinning:!!o.isSkinnedMesh,morphTargets:!!(o.geometry&&o.geometry.morphAttributes&&o.geometry.morphAttributes.position),morphNormals:!!(o.geometry&&o.geometry.morphAttributes&&o.geometry.morphAttributes.normal)});
+      n.name=m.name; return n; };
+    o.material=Array.isArray(o.material)?o.material.map(conv):conv(o.material); }); }
+  /* VRoid etek takibi */
+function skirtRig(root){ const L=[]; const legs={}; root.traverse(x=>{ const m=/^J_Bip_([LR])_UpperLeg$/.exec(x.name||""); if(m) legs[m[1]]=x; });
+  root.traverse(o=>{ const m=/^J_Sec_([LR])_Skirt(Front|Back|Side)$/.exec(o.name||""); if(!m||!legs[m[1]]) return; const leg=legs[m[1]]; L.push({b:o,leg,rest:o.quaternion.clone(),legRest:leg.quaternion.clone(),f:m[2]==="Side"?.4:.55}); }); return L; }
+function skirtTick(L){ if(!L||!L.length) return; const d=new THREE.Quaternion(), part=new THREE.Quaternion(), inv=new THREE.Quaternion();
+  L.forEach(s=>{ d.copy(s.leg.quaternion).multiply(inv.copy(s.legRest).invert()); part.set(0,0,0,1).slerp(d,s.f);
+    s.b.quaternion.copy(inv.copy(s.leg.quaternion).invert()).multiply(part).multiply(s.legRest).multiply(s.rest); }); }
+
   function restore(av){ if(!av) return; av.children.forEach(c=>{ if(c.userData&&c.userData.mtHidden!==undefined){ c.visible=c.userData.mtHidden; delete c.userData.mtHidden; } }); }
   function attach(){ const av=(typeof T3!=="undefined")&&T3.av; if(MT.state!=="ready"||!av||av.userData.mt) return;
     try{
-      const model=THREE.SkeletonUtils.clone(MT.gltf.scene); const H=(av.userData&&av.userData.totalH)||1.4, s=H/CFG.H; model.scale.set(s,s,s); model.name="mtModel";
-      model.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.frustumCulled=false; if(o.material&&o.material.map&&THREE.sRGBEncoding!==undefined) o.material.map.encoding=THREE.sRGBEncoding; } });
+      const model=THREE.SkeletonUtils.clone(MT.gltf.scene); const H=(av.userData&&av.userData.totalH)||1.4, s=H/CFG.H*(CFG.scale||1); model.scale.set(s,s,s); model.name="mtModel";
+      if(CFG.lit) litify(model); model.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.frustumCulled=false; if(o.material&&o.material.map&&THREE.sRGBEncoding!==undefined) o.material.map.encoding=THREE.sRGBEncoding; } });
       const mixer=new THREE.AnimationMixer(model), acts={};
       Object.entries(CFG.clips).forEach(([k,n])=>{ const c=(MT.gltf.animations||[]).find(a=>a.name===n); if(c) acts[k]=mixer.clipAction(c); });
       if(!acts.idle&&CFG.freezeIdle){ const c=(MT.gltf.animations||[]).find(a=>a.name===CFG.freezeIdle.clip); if(c){ const fc=c.clone(); fc.name="IdleFreeze"; acts.idle=mixer.clipAction(fc); acts.idle.userData={freeze:CFG.freezeIdle.t}; } }
@@ -6270,8 +6287,9 @@ const _btH2=t3BuildTown; t3BuildTown=function(){ ensureRealHouse(); const g=_btH
       av.children.slice().forEach(c=>{ if(!c.isSprite){ c.userData.mtHidden=c.visible; c.visible=false; } });
       av.add(model);
       const m={model,mixer,acts,cur:null,curK:"",last:performance.now(),lx:av.position.x,lz:av.position.z,spd:0,s};
+      if(CFG.skirt) m.skirt=skirtRig(model);
       av.userData.mt=m; try{ setupFace(model,m); }catch(e){ m.faceErr=String(e&&e.message||e); } try{ attachHair(model,m); }catch(e){ m.hairWhy=String(e&&e.message||e).slice(0,50); } try{ const ok0=Object.keys(MT.outfits||{}); wearOutfit(m,MT.outfitKey!==undefined?MT.outfitKey:(ok0[0]||null)); outfitButton(m); }catch(e){ m.outfitWhy=String(e&&e.message||e).slice(0,50); } play(m,"idle",0);
-      const fs=CFG.morphBlink?(" · göz: "+(m.face&&m.face.morph&&m.face.morph.length?"✓":"yok")):CFG.face?(" · göz: "+(m.face?m.face.lids.length+"/2":"yok")+(m.faceErr?" · hata: "+m.faceErr.slice(0,60):"")+(m.faceWhy?" · "+m.faceWhy:"")):""; const hs=CFG.hair?(" · saç: "+(m.hair?"✓":(MT.hairErr||m.hairWhy||"yok"))):""; const os=CFG.outfits?(" · kıyafet: "+(m.outfit&&m.outfit.key?"✓":(MT.outfitErr||m.outfitWhy||"yok"))):""; badge("🧪 Model testi: aktif"+fs+hs+os+" · v14");
+      const fs=CFG.morphBlink?(" · göz: "+(m.face&&m.face.morph&&m.face.morph.length?"✓":"yok")):CFG.face?(" · göz: "+(m.face?m.face.lids.length+"/2":"yok")+(m.faceErr?" · hata: "+m.faceErr.slice(0,60):"")+(m.faceWhy?" · "+m.faceWhy:"")):""; const hs=CFG.hair?(" · saç: "+(m.hair?"✓":(MT.hairErr||m.hairWhy||"yok"))):""; const os=CFG.outfits?(" · kıyafet: "+(m.outfit&&m.outfit.key?"✓":(MT.outfitErr||m.outfitWhy||"yok"))):""; badge("🧪 Model testi: aktif"+fs+hs+os+" · v16");
       if(m.face&&/[?&]blinkdebug=1/.test(location.search)){ m.face.debug=true; m.face.lids.forEach(L=>{ drawLid(L.cv,0.7,{skin:"#ff2bd6",lash:"#1a00ff"}); L.tex.needsUpdate=true; L.lid.visible=true; L.f=-1; }); }
       const R=T3.room; if(R&&R.userData&&R.userData.anim) R.userData.anim.push(()=>tick(av));
     }catch(e){ MT.state="failed"; MT.err=String(e&&e.message||e); restore(av); badge("🧪 Model eklenemedi; eski karakter kullanılıyor"); } }
@@ -6284,7 +6302,7 @@ const _btH2=t3BuildTown; t3BuildTown=function(){ ensureRealHouse(); const g=_btH
     play(m,k);
     const base=CFG.speeds[m.curK]; m.cur.timeScale=(m.cur.userData&&m.cur.userData.freeze!=null)?0:(base?Math.max(0.6,Math.min(1.8,m.spd/(base*m.s))):1);
     av.children.forEach(c=>{ if(c!==m.model&&!c.isSprite&&c.visible){ c.userData.mtHidden=true; c.visible=false; } });
-    m.mixer.update(dt); try{ faceTick(m,now); }catch(e){ m.faceErr=String(e&&e.message||e); } }
+    m.mixer.update(dt); if(m.skirt) skirtTick(m.skirt); try{ faceTick(m,now); }catch(e){ m.faceErr=String(e&&e.message||e); } }
   const _hydMT=t3Hydrate; t3Hydrate=function(...a){ const r=_hydMT.apply(this,a); try{ attach(); }catch(e){} return r; };
   setInterval(()=>{ try{ attach(); }catch(e){} },1000);
   if(document.readyState==="complete") setTimeout(start,300); else window.addEventListener("load",()=>setTimeout(start,300));
@@ -6320,5 +6338,11 @@ setTimeout(()=>{ t3Watch(); t3Hydrate(); },0);
 applyTheme();
 go(!state.profile ? "onboard" : state.subscribed ? "today" : "paywall");
 </script>
-</body>
+<script>(function(){ if(window.LK_WORLD) return;
+ const W=["room3d","social","evim","rooms","games","avatar","community","createChar","creator","designer","atelier","studio","petcare","wheel","film","game"];
+ const hook=()=>{ if(typeof go==="function"&&!go.__lk){ const g=go; window.go=go=function(n,...r){ if(W.includes(n)) n="today"; return g.call(this,n,...r); }; go.__lk=1; }
+   if(typeof worldGo==="function"&&!worldGo.__lk){ window.worldGo=worldGo=function(){ return go("today"); }; worldGo.__lk=1; }
+   document.querySelectorAll("#toCity,#toEvim,#toRooms").forEach(btn=>{ const card=btn.closest(".card"); if(card) card.style.setProperty("display","none","important"); }); };
+ hook(); document.addEventListener("DOMContentLoaded",()=>{ hook(); new MutationObserver(hook).observe(document.body,{childList:true,subtree:true}); }); setTimeout(hook,0); setTimeout(hook,500); setInterval(hook,2000);
+})();</script></body>
 </html>
