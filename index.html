@@ -18,10 +18,11 @@
 /* Firebase köprüsü: uygulamanın beklediği claude.use("db" | "user" | "room") arayüzünü Firebase ile sağlar */
 (function(){
   if(typeof firebase==="undefined") return;
+  if(!/[?&]dunya=1/.test(location.search)){ const sampleOnly={}; window.__lkNoDb=true; }
   firebase.initializeApp({apiKey:["AI","za","SyDO57egvaGArn71","od0K9B0QaDFM2E6glbc"].join(""),authDomain:"lezzet-yeni.firebaseapp.com",databaseURL:"https://lezzet-yeni-default-rtdb.europe-west1.firebasedatabase.app",projectId:"lezzet-yeni",storageBucket:"lezzet-yeni.firebasestorage.app",messagingSenderId:"110253395130",appId:"1:110253395130:web:86eceb8dc76a7a609fc683"});
   const auth=firebase.auth(), rt=firebase.database(), TS=firebase.database.ServerValue.TIMESTAMP;
   const enc=k=>String(k).replace(/[.#$\[\]\/]/g,"_").slice(0,120);
-  const ready=new Promise(res=>{ let done=false; auth.onAuthStateChanged(u=>{ if(u&&!done){ done=true; res(u); } }); auth.signInAnonymously().catch(e=>{ console.warn("Anonim giriş başarısız:",e&&e.code); if(!done){ done=true; res(null); } }); });
+  const ready=window.__lkNoDb?Promise.resolve(null):new Promise(res=>{ let done=false; auth.onAuthStateChanged(u=>{ if(u&&!done){ done=true; res(u); } }); auth.signInAnonymously().catch(e=>{ console.warn("Anonim giriş başarısız:",e&&e.code); if(!done){ done=true; res(null); } }); });
   const uid=()=>auth.currentUser&&auth.currentUser.uid;
   const db={
     doc(path){ const p=String(path).split("/"), ref=()=>rt.ref("d/"+enc(p[0])+"/"+enc(p[1]));
@@ -47,7 +48,7 @@
       async leave(){ base.child("p").off("value",hP); q.off("child_added",hE); peerCbs=[]; topics={}; await pRef.remove().catch(()=>{}); } }; } };
   const geminiReady=()=>window.__gemini?Promise.resolve(window.__gemini):new Promise(res=>{ const t=setTimeout(()=>res(window.__gemini||null),8000); window.addEventListener("gemini-ready",()=>{ clearTimeout(t); res(window.__gemini); },{once:true}); });
   const sample={ async limits(){ const g=await geminiReady(); return g?g.limits():{images:false}; }, async json(p,o){ const g=await geminiReady(); if(!g) throw Object.assign(new Error("Gemini yok"),{code:"unavailable"}); return g.json(p,o); } };
-  window.claude={ async use(n){ if(n==="sample") return sample; const u=await ready; if(!u) return null; return ({db,user,room})[n]||null; } };
+  window.claude={ async use(n){ if(n==="sample") return sample; if(window.__lkNoDb) return null; const u=await ready; if(!u) return null; return ({db,user,room})[n]||null; } };
   if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 })();
 </script>
@@ -56,7 +57,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-ai.js";
 import { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider, getToken } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app-check.js";
-const APPCHECK_SITE_KEY=""; /* koruma sonra eklenecek */
+const APPCHECK_SITE_KEY="6LefXgEuAAAAAB5biR5-BoBtW8P6Y5IMdEFSpuq7"; /* reCAPTCHA (App Check) */
 const CFG={apiKey:["AI","za","SyDO57egvaGArn71","od0K9B0QaDFM2E6glbc"].join(""),authDomain:"lezzet-yeni.firebaseapp.com",projectId:"lezzet-yeni",storageBucket:"lezzet-yeni.firebasestorage.app",messagingSenderId:"110253395130",appId:"1:110253395130:web:86eceb8dc76a7a609fc683"};
 try{
   window.__acTried=[];
@@ -1734,10 +1735,10 @@ SCREENS.profile = () => {
       <div class="plan-meal"><div style="flex:1"><b>🎨 Görünüm</b></div><div class="seg" role="group" style="flex:2">${[["auto","Oto"],["light","Açık"],["dark","Koyu"]].map(([k,v])=>`<button class="segb" data-theme="${k}" aria-pressed="${(p.theme||"auto")===k}">${v}</button>`).join("")}</div></div><div style="padding:10px 0 4px"><b>🎨 Renk teması</b><div class="chips" style="margin-top:8px">${Object.entries(PALETTES).map(([k,t])=>`<button class="chip" data-pal="${k}" aria-pressed="${(state.theme||"gece")===k}">${t.e} ${t.n}</button>`).join("")}</div></div></div>
     <div class="card"><b>👑 Abonelik</b><p class="muted small">${isPremium()?"Premium aktif (demo, ödeme alınmadı)":"Ücretsiz sürüm"} </p><button class="btn ghost" id="manage">${isPremium()?"Aboneliği yönet":"Premium’a bak"}</button></div>
     <div class="card"><h3>🔒 Gizlilik ve verilerin</h3>
-      <p class="small" style="margin:0 0 8px">Verilerin <b>sadece bu cihazdaki tarayıcıda</b> saklanır; hesap ve cihazlar arası eşitleme yoktur (bunun için gerçek uygulamada sunucu ve giriş sistemi gerekir). Fotoğrafların yalnızca analiz için yapay zekâya gönderilir ve uygulamada küçük bir önizleme olarak tutulur. Toplulukta paylaştıkların, sayfayı paylaştığın kişilerce görülür.</p>
+      <p class="small" style="margin:0 0 8px">Profilin, öğünlerin, kilo ve su kayıtların <b>sadece bu cihazda</b> saklanır; hesap ve cihazlar arası eşitleme yoktur. Yemek fotoğrafın, yazdığın öğünler ve koçla sohbetin, analiz için <b>Google Gemini</b> yapay zekâsına gönderilir; adın, yaşın, boyun ve kilon gönderilmez. Koça kişisel ya da sağlık bilgisi yazma. <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik politikasının tamamı</a></p>
       <div class="row"><button class="btn sm ghost" id="expJ">⬇️ JSON</button><button class="btn sm ghost" id="expC">⬇️ CSV (öğünler)</button></div></div>
     <button class="btn ghost" id="del" style="color:var(--coral)">Hesabımı ve tüm verilerimi sil</button>
-    <p class="demo-flag">Kalori değerleri yaklaşıktır ve tıbbi tavsiye değildir. Destek: destek@ornek.com</p></section>`;
+    <p class="demo-flag">Kalori değerleri yaklaşıktır ve tıbbi tavsiye değildir. Destek: ozgeterkanlioglu@gmail.com</p></section>`;
   on("#pr", async (b)=>{
     if(b.id==="edit") profileForm(false);
     else if(b.id==="ava") go("avatar");
@@ -1750,14 +1751,14 @@ SCREENS.profile = () => {
     else if(b.id==="expC") exportData("csv");
     else if(b.id==="del"){ if(await askConfirm("Her şey silinsin mi?","Profilin, öğünlerin, tariflerin, avatar eşyaların, koç sohbetin ve topluluktaki paylaşımların, ilanların ve hediyelerin kalıcı olarak silinecek. Bu geri alınamaz. İstersen önce verilerini dışa aktar.","Evet, hepsini sil")){
       let remoteOk=true;
-      if(db&&myId){ for(const c of ["posts","likes","market","purchases","gifts","people","designs","dsales","nudges"]){ try{ await db.doc(c+"/"+myId).delete(); }catch(e){ remoteOk=false; } } }
+      if(db&&myId){ for(const c of ["posts","likes","market","purchases","gifts","people","designs","dsales","nudges","rooms","chats"]){ try{ await db.doc(c+"/"+myId).delete(); }catch(e){ remoteOk=false; } } }
       resetState(); try{ localStorage.removeItem(KEY); }catch(e){} slideIdx=0; pantry=[]; ideas=null; wheelState=null; editDraft=null; applyTheme();
       toast(remoteOk?"Tüm verilerin silindi":"Cihazdaki verilerin silindi; bazı topluluk verileri silinemedi, tekrar dene"); go("onboard"); } }
   });
 };
 /* ================= AI Koç sohbeti ================= */
 const COACH_CHAT = (text) => { const p=state.profile, tm=todays();
-  return `Sen "Plate Koç" adında bilimsel ama samimi bir beslenme koçusun. ${tone()} Kullanıcı: ${esc(p.nick)}, ${p.sex==="m"?"erkek":"kadın"}, ${p.age} yaş, ${p.h} cm, ${p.w} kg, hedef: ${GOALS[p.goal]}, günlük hedef ${todayTarget()} kcal. ${prefsText()}
+  return `Sen "Plate Koç" adında bilimsel ama samimi bir beslenme koçusun. ${tone()} Kullanıcının hedefi: ${GOALS[p.goal]}, günlük hedef ${todayTarget()} kcal. ${prefsText()}
 Bugün yedikleri: ${tm.length?tm.map(m=>`${m.type}: ${m.title} (${m.kcal} kcal)`).join("; "):"henüz bir şey yok"}. Kalan: ${remaining()} kcal. Su: ${waterToday()}/${state.waterGoal} bardak. Kayıt serisi: ${streak()} gün.
 Son konuşma: ${state.chat.slice(-8).filter(m=>!m.pending).map(m=>(m.r==="me"?"Kullanıcı: ":"Koç: ")+m.t).join(" | ")}
 Kullanıcının yeni mesajı: "${text}"
@@ -1768,6 +1769,7 @@ SCREENS.coach = () => {
   const quick = last&&last.r==="ai"&&last.sug&&last.sug.length ? last.sug : ["Bugün nasıl gidiyorum?","Akşama ne yesem?","Proteinimi nasıl artırırım?","Tatlı krizini nasıl atlatırım?"];
   app.innerHTML=`<section id="ch"><div class="row" style="align-items:center"><button class="link" id="back" style="padding-left:0;flex:0 0 auto">‹</button><h1 style="margin:0;flex:1">🤖 Plate Koç</h1>${msgs.length?`<button class="link" id="clear" style="flex:0 0 auto">Temizle</button>`:""}</div>
     <p class="muted small" style="margin-top:6px">Günlüğünü bilen kişisel koçun. Beslenme, tarif, motivasyon… ne istersen sor.${isPremium()?"":` Bugün kalan ücretsiz mesaj: ${quotaLeft("coach")}.`}</p>
+    <p class="small muted" style="margin:4px 0 0">🔒 Mesajların yanıt için Google Gemini yapay zekâsına gönderilir. Adını, iletişim bilgilerini veya sağlık durumunu yazma.</p>
     <div class="chat" id="msgs">${msgs.length?msgs.map(m=>`<div class="bub ${m.r}">${m.pending?"<span aria-label='Yazıyor'>💭 düşünüyor…</span>":esc(m.t)}</div>`).join(""):`<div class="bub ai">Merhaba ${esc(state.profile.nick)}! 👋 Ben Plate Koç. Bugün ${fmt(remaining())} kcal hakkın var. Sana nasıl yardım edebilirim?</div>`}</div>
     <div class="chips" style="margin-top:12px">${quick.slice(0,4).map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
     <div class="composer"><input id="cin" placeholder="Koçuna yaz…" aria-label="Mesaj" maxlength="400"><button class="btn sm" id="send">Gönder</button></div></section>`;

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gizlilik Politikası – Lezzet Kasabası</title>
+<meta name="description" content="Lezzet Kasabası kalori ve beslenme uygulamasının gizlilik politikası.">
+<style>
+:root{ --bg:#fbf6f1; --card:#ffffff; --ink:#3b3436; --muted:#6f6467; --accent:#9e6b76; --line:#eadfd8; --warn:#fff3e6; --warnline:#f0c99b; color-scheme:light; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#1d1a1c; --card:#272325; --ink:#f3ecee; --muted:#bfb3b6; --accent:#e3a9b6; --line:#3a3437; --warn:#3a2e22; --warnline:#7a5a35; color-scheme:dark; } }
+:root[data-theme="dark"]{ --bg:#1d1a1c; --card:#272325; --ink:#f3ecee; --muted:#bfb3b6; --accent:#e3a9b6; --line:#3a3437; --warn:#3a2e22; --warnline:#7a5a35; color-scheme:dark; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; }
+body{ background:var(--bg); color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; padding:24px 16px 48px; }
+main{ max-width:720px; margin:0 auto; }
+h1{ font-size:1.7rem; line-height:1.25; margin:0 0 4px; }
+h2{ font-size:1.15rem; margin:30px 0 8px; color:var(--accent); }
+p,li{ margin:0 0 10px; }
+ul{ padding-left:1.25em; margin:0 0 10px; }
+.meta{ color:var(--muted); font-size:.92rem; margin-bottom:20px; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:14px 0; }
+.warn{ background:var(--warn); border-color:var(--warnline); }
+a{ color:var(--accent); }
+table{ width:100%; border-collapse:collapse; font-size:.95rem; }
+th,td{ text-align:left; vertical-align:top; padding:8px 6px; border-bottom:1px solid var(--line); }
+th{ color:var(--muted); font-weight:600; }
+@media (max-width:520px){ table,thead,tbody,tr,th,td{ display:block; } thead{ display:none; } tr{ padding:8px 0; border-bottom:1px solid var(--line); } td{ border:0; padding:2px 0; } td:first-child{ font-weight:600; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Gizlilik Politikası</h1>
+<p class="meta">Lezzet Kasabası – Kalori ve Beslenme Koçu · Son güncelleme: 1 Aralık 2026</p>
+
+<div class="card">
+<p><b>Kısaca:</b> Profilin ve kayıtların <b>yalnızca kendi cihazında</b> saklanır; hesap açmazsın ve verilerini biz saklamayız. Yemek fotoğrafın, yazdığın öğünler ve koçla sohbetin, analiz edilmesi için <b>Google'ın Gemini yapay zekâsına</b> gönderilir. Reklam, izleme veya veri satışı yoktur.</p>
+</div>
+
+<h2>1. Kim sorumlu?</h2>
+<p>Bu uygulama <b>ozgemavi</b> tarafından geliştirilmektedir. Gizlilikle ilgili her soru ve talep için: <a href="mailto:ozgeterkanlioglu@gmail.com">ozgeterkanlioglu@gmail.com</a></p>
+
+<h2>2. Cihazında saklanan bilgiler</h2>
+<p>Aşağıdaki bilgiler yalnızca telefonundaki uygulama depolamasında tutulur. Bize veya başka bir sunucuya kaydedilmez; cihazlar arasında eşitlenmez.</p>
+<ul>
+<li>Profil bilgilerin: takma ad, cinsiyet, yaş, boy, kilo, hedef, hareket düzeyi, beslenme tercihi, alerjiler veya istemediğin yiyecekler.</li>
+<li>Kayıtların: öğünler ve besin değerleri, kilo ölçümleri, su takibi, aralıklı oruç kayıtları, kaydettiğin tarifler, görevler ve ödüller.</li>
+<li>Koçla yaptığın sohbetin geçmişi ve yemek fotoğraflarının küçük önizlemeleri.</li>
+</ul>
+<p>Uygulamayı kaldırdığında veya “Hesabımı ve tüm verilerimi sil” düğmesini kullandığında bu bilgiler cihazından silinir.</p>
+
+<h2>3. Yapay zekâya gönderilen bilgiler</h2>
+<p>Yemek tanıma, kalori tahmini, tarif önerisi ve koç sohbeti için aşağıdaki bilgiler <b>Google'ın Gemini yapay zekâ hizmetine</b> (Firebase AI Logic üzerinden) gönderilir:</p>
+<table>
+<thead><tr><th>Özellik</th><th>Gönderilen</th></tr></thead>
+<tbody>
+<tr><td>Fotoğrafla öğün ekleme</td><td>Çektiğin veya seçtiğin yemek fotoğrafı</td></tr>
+<tr><td>Yazıyla öğün ekleme</td><td>Yazdığın yiyecek metni</td></tr>
+<tr><td>Koç sohbeti</td><td>Mesajın, son sohbet mesajların, hedefin (ör. kilo vermek), günlük kalori hedefin, o günkü öğünlerin, su miktarın, beslenme tercihin, alerjilerin ve sık yediğin yiyecekler</td></tr>
+<tr><td>Tarif ve menü önerileri</td><td>İstediğin yemek, elindeki malzemeler, bütçe ve beslenme tercihin</td></tr>
+</tbody>
+</table>
+<p><b>Gönderilmeyenler:</b> takma adın, yaşın, cinsiyetin, boyun ve kilon yapay zekâya gönderilmez.</p>
+
+<div class="card warn">
+<p><b>Bilmen gereken önemli nokta:</b> Uygulama şu anda Gemini'nin <b>ücretsiz katmanını</b> kullanmaktadır. Google'ın <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API şartlarına</a> göre ücretsiz katmanda gönderilen içerikler ve yanıtlar Google tarafından ürünlerini geliştirmek için kullanılabilir ve insan denetçiler tarafından okunabilir. Google, bu içerikleri incelemeden önce hesap ve proje bilgisinden ayırdığını belirtmektedir.</p>
+<p style="margin:0">Bu nedenle <b>koça adını, iletişim bilgilerini, sağlık durumunu veya başka kişisel bilgilerini yazma</b>; fotoğraflarda yüzlerin, belgelerin veya kişisel bilgilerin görünmemesine dikkat et.</p>
+</div>
+
+<h2>4. Kullandığımız hizmet sağlayıcılar</h2>
+<ul>
+<li><b>Google Firebase ve Gemini (Google LLC):</b> Yapay zekâ isteklerini iletir ve yanıtlar. İsteği iletmek için IP adresin gibi teknik bilgiler işlenir.</li>
+<li><b>Google reCAPTCHA / Firebase App Check:</b> Yapay zekâ hizmetinin yalnızca gerçek uygulama tarafından kullanılmasını sağlamak ve kötüye kullanımı önlemek için cihaz ve tarayıcı bilgilerini değerlendirir.</li>
+<li><b>Google Fonts:</b> Uygulamadaki yazı tiplerini yükler.</li>
+<li><b>GitHub Pages (GitHub, Inc.):</b> Uygulama dosyaları buradan sunulur; GitHub güvenlik amacıyla ziyaretçilerin IP adreslerini kaydedebilir.</li>
+</ul>
+<p>Bu şirketlerin bilgileri nasıl işlediği kendi politikalarında açıklanır: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a> · <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Gizlilik Bildirimi</a></p>
+
+<h2>5. Yapmadığımız şeyler</h2>
+<ul>
+<li>Hesap açtırmayız; e-posta, telefon numarası veya konum istemeyiz.</li>
+<li>Reklam göstermeyiz, reklam veya analiz amaçlı takip araçları kullanmayız.</li>
+<li>Bilgilerini satmayız veya pazarlama amacıyla başkalarıyla paylaşmayız.</li>
+</ul>
+
+<h2>6. Verilerini görme, dışa aktarma ve silme</h2>
+<ul>
+<li><b>Dışa aktarma:</b> Profil › Gizlilik ve verilerin bölümünden tüm verilerini JSON, öğünlerini CSV dosyası olarak indirebilirsin.</li>
+<li><b>Silme:</b> Profil › “Hesabımı ve tüm verilerimi sil” düğmesi cihazındaki tüm verileri siler. Uygulamayı kaldırmak da cihazdaki verileri siler.</li>
+<li>Yapay zekâya daha önce gönderilmiş içerikler bizim kontrolümüzde değildir; Google'ın şartlarındaki süreler boyunca Google tarafından saklanabilir.</li>
+</ul>
+<p>Başka bir talebin olursa <a href="mailto:ozgeterkanlioglu@gmail.com">ozgeterkanlioglu@gmail.com</a> adresine yazabilirsin. Verilerin bizim sunucularımızda bulunmadığı için cihazındaki bilgilere erişemeyiz.</p>
+
+<h2>7. Yaş sınırı</h2>
+<p>Uygulama <b>18 yaş ve üzeri</b> kullanıcılar içindir. 18 yaşından küçükler uygulamaya kayıt olamaz.</p>
+
+<h2>8. Sağlık uyarısı</h2>
+<p>Kalori ve besin değerleri yaklaşık tahminlerdir; yapay zekâ hata yapabilir. Uygulama tıbbi tavsiye, tanı veya tedavi sunmaz. Hamilelik, emzirme, diyabet, yeme bozukluğu geçmişi, düzenli ilaç kullanımı veya başka bir sağlık durumun varsa beslenme ve oruç planını bir sağlık uzmanıyla konuş.</p>
+
+<h2>9. Güvenlik</h2>
+<p>Yapay zekâ bağlantısı şifreli (HTTPS) olarak yapılır ve kötüye kullanıma karşı Firebase App Check ile doğrulanır. Cihazındaki veriler, telefonunun kendi güvenliğiyle korunur; telefonunu kilitli tutmanı öneririz.</p>
+
+<h2>10. Değişiklikler</h2>
+<p>Bu politika değişirse güncel hâli bu sayfada, yeni tarihiyle yayınlanır.</p>
+</main>
+</body>
+</html>
